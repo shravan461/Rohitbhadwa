@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Interactive India Map</title>
+    <style>
+        body { font-family: Arial, sans-serif; text-align: center; background-color: #f4f4f4; }
+        h1 { color: #333; }
+        
+        /* Map Container */
+        #map-container {
+            width: 80%;
+            max-width: 600px;
+            margin: 20px auto;
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+
+        /* Styling the SVG States */
+        .state {
+            fill: #cccccc; /* Default color */
+            stroke: #ffffff;
+            stroke-width: 1;
+            cursor: pointer;
+            transition: fill 0.3s;
+        }
+
+        .state:hover {
+            fill: #ff9933; /* Orange on hover */
+        }
+
+        /* Detail Box */
+        #details {
+            margin-top: 20px;
+            padding: 15px;
+            border: 2px solid #333;
+            display: none; /* Pehle hidden rahega */
+            background: #fff;
+            border-radius: 5px;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>India Interactive Map</h1>
+    <p>Rajya par click karke details dekhein</p>
+
+    <div id="map-container">
+        <svg viewBox="0 0 400 400" xmlns="http://www.w3.org/2000/svg">
+            <path class="state" d="M100,100 L150,80 L180,120 L130,150 Z" 
+                  onclick="showDetails('Rajasthan', 'Jaipur', 'Rajasthan bharat ka sabse bada rajya hai.')" />
+            
+            <path class="state" d="M120,200 L180,180 L200,250 L130,270 Z" 
+                  onclick="showDetails('Maharashtra', 'Mumbai', 'Mumbai ko Bharat ki arthik rajdhani kaha jata hai.')" />
+
+            <path class="state" d="M180,100 L250,90 L270,140 L200,150 Z" 
+                  onclick="showDetails('Uttar Pradesh', 'Lucknow', 'UP abadi ke hisab se sabse bada rajya hai.')" />
+            
+            </svg>
+
+        <div id="details">
+            <h2 id="state-name"></h2>
+            <p><strong>Rajdhani:</strong> <span id="capital"></span></p>
+            <p id="info"></p>
+        </div>
+    </div>
+
+    <script>
+        function showDetails(name, capital, info) {
+            document.getElementById('details').style.display = 'block';
+            document.getElementById('state-name').innerText = name;
+            document.getElementById('capital').innerText = capital;
+            document.getElementById('info').innerText = info;
+        }
+    </script>
+
+</body>
+</html>
